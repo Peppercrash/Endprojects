@@ -26,14 +26,19 @@ npx serve .
 
 ```bash
 cd backend
-cp .env.example .env        # скопируй и при необходимости отредактируй
-# В .env обязательно укажи SECRET_KEY и JWT_SECRET_KEY для продакшена
-docker-compose up -d        # запустит PostgreSQL + Redis + Flask + Nginx
-```
+docker-compose up -d     
+docker exec -it backend-backend-1 bash
+flask shell
+>>> from app import db
+>>> db.create_all()
+>>> exit()
+exit
+docker stop backend-frontend-1
+В новом окне:
+cd frontend
+python -m http.server 8080
 
-Фронтенд: `http://localhost:8080`  
-API: `http://localhost:5000/api`  
-WebSocket: `ws://localhost:5000`
+Фронтенд: `http://localhost:8080`
 
 ---
 
